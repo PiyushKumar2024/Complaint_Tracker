@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../services/api';
-import ComplaintCard from '../components/ComplaintCard';
+import ComplaintRow from '../components/ComplaintRow';
 import LoadingState from '../components/LoadingState';
 
 const StudentDashboard = () => {
@@ -75,16 +75,18 @@ const StudentDashboard = () => {
         </div>
       )}
 
-      <section className="mb-6 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4" aria-label="Complaint summary">
+      <section className="mb-6 grid grid-cols-2 divide-x divide-y divide-slate-200 border border-slate-200 bg-white md:grid-cols-4 md:divide-y-0" aria-label="Complaint summary">
         {['All', 'Open', 'In Progress', 'Resolved'].map((status) => (
           <button
             type="button"
-            className={`flex flex-col gap-1 rounded-xl border bg-white p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-card ${filter === status ? 'border-brand-300 ring-2 ring-brand-100' : 'border-line-200'}`}
+            className={`flex flex-col gap-0.5 px-4 py-3.5 text-left transition hover:bg-slate-50 ${filter === status ? 'bg-brand-50/60' : ''}`}
             key={status}
             onClick={() => setFilter(status)}
           >
             <span className="text-2xl font-bold text-ink-900">{statusCounts[status]}</span>
-            <span className="text-xs font-semibold text-muted-500">{status === 'All' ? 'Total complaints' : status}</span>
+            <span className={`text-xs font-semibold ${filter === status ? 'text-brand-700' : 'text-muted-500'}`}>
+              {status === 'All' ? 'Total complaints' : status}
+            </span>
           </button>
         ))}
       </section>
@@ -130,7 +132,7 @@ const StudentDashboard = () => {
       </div>
 
       {error ? null : filteredComplaints.length === 0 ? (
-        <div className="rounded-xl bg-white px-6 py-16 text-center shadow-sm">
+        <div className="border border-dashed border-slate-300 bg-white px-6 py-14 text-center">
           <p className="mb-6 text-lg text-muted-500">{complaints.length ? 'No complaints match these filters.' : 'No complaints found.'}</p>
           {filter === 'All' && (
             <Link to="/file-complaint" className="inline-block rounded-lg border border-brand-500 bg-white px-5 py-3 font-semibold text-brand-600 no-underline hover:bg-brand-50">
@@ -151,9 +153,9 @@ const StudentDashboard = () => {
           )}
         </div>
       ) : (
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,320px),1fr))] gap-5">
+        <div className="divide-y divide-slate-200 border border-slate-200 bg-white">
           {filteredComplaints.map(complaint => (
-            <ComplaintCard key={complaint._id} complaint={complaint} />
+            <ComplaintRow key={complaint._id} complaint={complaint} />
           ))}
         </div>
       )}

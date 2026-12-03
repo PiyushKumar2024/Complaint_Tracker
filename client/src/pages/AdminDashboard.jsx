@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../services/api';
-import ComplaintCard from '../components/ComplaintCard';
+import ComplaintRow from '../components/ComplaintRow';
 import LoadingState from '../components/LoadingState';
 
 const AdminDashboard = () => {
@@ -57,75 +57,72 @@ const AdminDashboard = () => {
         </div>
       </div>
 
-      {/* Stats Cards */}
-      <div className="mb-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+      {/* Stats Strip */}
+      <div className="mb-10 grid grid-cols-2 divide-x divide-y divide-slate-200 border border-slate-200 bg-white sm:grid-cols-4 lg:grid-cols-7 lg:divide-y-0">
         {[
-          ['📊', 'Total Complaints', overview.totalComplaints, 'border-l-violet-500'],
-          ['🔴', 'Open', overview.open, 'border-l-amber-500'],
-          ['🔵', 'In Progress', overview.inProgress, 'border-l-sky-500'],
-          ['🟢', 'Resolved', overview.resolved, 'border-l-green-500'],
-          ['⚪', 'Closed', overview.closed, 'border-l-slate-400'],
-          ['👥', 'Total Users', overview.totalUsers, 'border-l-pink-500'],
-          ['🏢', 'Departments', overview.totalDepartments, 'border-l-teal-600'],
-        ].map(([icon, label, value, border]) => (
-          <div key={label} className={`flex items-center gap-3 rounded-xl border-l-4 ${border} bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-card sm:p-5`}>
-            <span className="text-2xl">{icon}</span>
-            <div className="flex min-w-0 flex-col">
-              <span className="text-2xl font-bold leading-none text-ink-900">{value}</span>
-              <span className="mt-1 text-xs font-medium uppercase tracking-wide text-muted-500">{label}</span>
-            </div>
+          ['Total', overview.totalComplaints, 'text-ink-900'],
+          ['Open', overview.open, 'text-amber-700'],
+          ['In Progress', overview.inProgress, 'text-sky-700'],
+          ['Resolved', overview.resolved, 'text-green-700'],
+          ['Closed', overview.closed, 'text-slate-600'],
+          ['Users', overview.totalUsers, 'text-ink-900'],
+          ['Depts', overview.totalDepartments, 'text-ink-900'],
+        ].map(([label, value, color]) => (
+          <div key={label} className="px-4 py-4">
+            <span className={`block text-2xl font-bold leading-none ${color}`}>{value}</span>
+            <span className="mt-1.5 block text-xs font-medium uppercase tracking-wide text-muted-500">{label}</span>
           </div>
         ))}
       </div>
 
       {/* Department-wise Breakdown */}
       {departmentWise && departmentWise.length > 0 && (
-        <div className="mb-8 rounded-xl bg-white p-4 shadow-sm sm:p-7">
-          <h3 className="mb-5 text-lg font-semibold text-ink-900">Department-wise Breakdown</h3>
-          <div className="overflow-x-auto">
+        <section className="mb-10">
+          <h3 className="mb-3 text-lg font-semibold text-ink-900">Department-wise Breakdown</h3>
+          <div className="overflow-x-auto border border-slate-200 bg-white">
             <table className="w-full min-w-[580px] border-collapse">
               <thead>
                 <tr>
                   {['Department', 'Total', 'Open', 'In Progress', 'Resolved'].map((heading) => (
-                    <th key={heading} className="border-b-2 border-slate-100 px-3 py-3 text-left text-xs font-semibold uppercase tracking-wide text-muted-500">{heading}</th>
+                    <th key={heading} className="border-b border-slate-200 bg-slate-50 px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-muted-500">{heading}</th>
                   ))}
                 </tr>
               </thead>
               <tbody>
                 {departmentWise.map((dept, index) => (
                   <tr key={index} className="transition hover:bg-slate-50">
-                    <td className="border-b border-slate-100 px-3 py-3">
-                      <span className="block font-semibold text-ink-900">{dept.department}</span>
-                      <span className="text-xs text-slate-400">{dept.code}</span>
+                    <td className="border-b border-slate-100 px-4 py-3">
+                      <span className="font-semibold text-ink-900">{dept.department}</span>
+                      <span className="ml-2 text-xs text-slate-400">{dept.code}</span>
                     </td>
-                    <td className="border-b border-slate-100 px-3 py-3"><span className="rounded-full bg-violet-100 px-3 py-1 text-sm font-semibold text-violet-700">{dept.total}</span></td>
-                    <td className="border-b border-slate-100 px-3 py-3"><span className="rounded-full bg-amber-100 px-3 py-1 text-sm font-semibold text-amber-800">{dept.open}</span></td>
-                    <td className="border-b border-slate-100 px-3 py-3"><span className="rounded-full bg-sky-100 px-3 py-1 text-sm font-semibold text-sky-800">{dept.inProgress}</span></td>
-                    <td className="border-b border-slate-100 px-3 py-3"><span className="rounded-full bg-green-100 px-3 py-1 text-sm font-semibold text-green-800">{dept.resolved}</span></td>
+                    <td className="border-b border-slate-100 px-4 py-3 font-semibold text-ink-900">{dept.total}</td>
+                    <td className="border-b border-slate-100 px-4 py-3 text-amber-700 font-medium">{dept.open}</td>
+                    <td className="border-b border-slate-100 px-4 py-3 text-sky-700 font-medium">{dept.inProgress}</td>
+                    <td className="border-b border-slate-100 px-4 py-3 text-green-700 font-medium">{dept.resolved}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-        </div>
+        </section>
       )}
 
       {/* Recent Complaints */}
-      <div className="mb-8 rounded-xl bg-white p-4 shadow-sm sm:p-7">
-        <div className="mb-5 flex items-center justify-between gap-3">
+      <section className="mb-8">
+        <div className="mb-3 flex items-center justify-between gap-3">
           <h3 className="text-lg font-semibold text-ink-900">Recent Complaints</h3>
           <Link to="/admin/complaints" className="text-sm font-semibold text-brand-600 no-underline hover:text-brand-700">View All →</Link>
         </div>
         {recentComplaints && recentComplaints.length > 0 ? (
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,300px),1fr))] gap-5">
+          <div className="divide-y divide-slate-200 border border-slate-200 bg-white">
             {recentComplaints.map(complaint => (
-              <ComplaintCard key={complaint._id} complaint={complaint} />
+              <ComplaintRow key={complaint._id} complaint={complaint} />
             ))}
           </div>
         ) : (
-          <p className="py-8 text-center text-muted-500">No complaints filed yet.</p>
+          <p className="border border-dashed border-slate-300 bg-white py-8 text-center text-muted-500">No complaints filed yet.</p>
         )}
-      </div>
+      </section>
     </div>
   );
 };

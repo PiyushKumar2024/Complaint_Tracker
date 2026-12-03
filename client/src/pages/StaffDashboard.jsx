@@ -1,7 +1,7 @@
 import { useState, useEffect, useContext } from 'react';
 import { AuthContext } from '../context/AuthContext';
 import api from '../services/api';
-import ComplaintCard from '../components/ComplaintCard';
+import ComplaintRow from '../components/ComplaintRow';
 import LoadingState from '../components/LoadingState';
 
 const StaffDashboard = () => {
@@ -64,16 +64,16 @@ const StaffDashboard = () => {
       )}
 
       {/* Quick Stats */}
-      <div className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div className="mb-7 grid grid-cols-2 divide-x divide-y divide-slate-200 border border-slate-200 bg-white sm:grid-cols-4 sm:divide-y-0">
         {[
-          ['Total Assigned', complaints.length, 'border-t-violet-500'],
-          ['Open', statusCounts.open, 'border-t-amber-500'],
-          ['In Progress', statusCounts.inProgress, 'border-t-sky-500'],
-          ['Resolved', statusCounts.resolved, 'border-t-green-500'],
-        ].map(([label, value, border]) => (
-          <div key={label} className={`flex flex-col items-center rounded-xl border-t-4 ${border} bg-white p-5 shadow-sm`}>
-            <span className="text-2xl font-bold text-ink-900">{value}</span>
-            <span className="mt-1 text-xs font-semibold uppercase tracking-wide text-muted-500">{label}</span>
+          ['Total Assigned', complaints.length, 'text-violet-700'],
+          ['Open', statusCounts.open, 'text-amber-700'],
+          ['In Progress', statusCounts.inProgress, 'text-sky-700'],
+          ['Resolved', statusCounts.resolved, 'text-green-700'],
+        ].map(([label, value, color]) => (
+          <div key={label} className="px-4 py-4">
+            <span className="block text-2xl font-bold text-ink-900">{value}</span>
+            <span className={`mt-1 block text-xs font-semibold uppercase tracking-wide ${color}`}>{label}</span>
           </div>
         ))}
       </div>
@@ -98,8 +98,7 @@ const StaffDashboard = () => {
 
       {/* Complaints List */}
       {error ? null : filteredComplaints.length === 0 ? (
-        <div className="rounded-xl bg-white px-6 py-16 text-center shadow-sm">
-          <div className="mb-4 text-4xl">📋</div>
+        <div className="border border-dashed border-slate-300 bg-white px-6 py-14 text-center">
           <p className="text-lg text-muted-500">
             {filter === 'All'
               ? 'No complaints assigned to you yet.'
@@ -107,9 +106,9 @@ const StaffDashboard = () => {
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,320px),1fr))] gap-5">
+        <div className="divide-y divide-slate-200 border border-slate-200 bg-white">
           {filteredComplaints.map(complaint => (
-            <ComplaintCard key={complaint._id} complaint={complaint} />
+            <ComplaintRow key={complaint._id} complaint={complaint} />
           ))}
         </div>
       )}

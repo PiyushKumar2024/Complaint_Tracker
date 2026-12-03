@@ -8,7 +8,7 @@ const Login = () => {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-  
+
   const { login } = useContext(AuthContext);
   const { showToast } = useToast();
   const navigate = useNavigate();
@@ -17,7 +17,7 @@ const Login = () => {
     e.preventDefault();
     setError('');
     setLoading(true);
-    
+
     try {
       const data = await login(email.trim(), password);
       const dashboard = data.user.role === 'admin'
@@ -35,37 +35,43 @@ const Login = () => {
   };
 
   return (
-    <div className="flex min-h-[65vh] items-center justify-center px-4 py-12">
-      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-card sm:p-9">
+    <div className="mx-auto grid max-w-5xl gap-10 px-4 py-12 sm:px-8 lg:grid-cols-[1fr_420px] lg:items-center lg:py-20">
+      <div className="hidden space-y-4 border-l-2 border-brand-500 pl-6 lg:block">
+        <span className="text-xs font-bold uppercase tracking-[0.18em] text-brand-600">Complaint Tracker</span>
+        <h2 className="text-3xl font-bold leading-snug text-ink-900">Transparent grievance resolution across departments.</h2>
+        <p className="text-muted-500">Sign in to file issues, review official responses, and track every status transition in real time.</p>
+      </div>
+
+      <div className="w-full border-t-2 border-ink-900 bg-white p-6 sm:p-8">
         <h2 className="text-2xl font-bold text-ink-900">Welcome Back</h2>
         <p className="mt-1 text-muted-500">Login to your account to continue</p>
-        
+
         {error && <div className="mt-5 rounded-lg bg-red-50 p-3 text-sm text-red-700" role="alert">{error}</div>}
-        
+
         <form className="mt-6 space-y-5" onSubmit={handleSubmit}>
           <div className="space-y-1.5">
             <label className="block text-sm font-semibold text-ink-700" htmlFor="login-email">Email Address</label>
-            <input 
+            <input
               className="min-h-11 w-full rounded-lg border border-slate-300 px-3 outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-100"
               id="login-email"
-              type="email" 
-              value={email} 
+              type="email"
+              value={email}
               autoComplete="email"
-              onChange={(e) => setEmail(e.target.value)} 
-              required 
+              onChange={(e) => setEmail(e.target.value)}
+              required
               placeholder="Enter your email"
             />
           </div>
           <div className="space-y-1.5">
             <label className="block text-sm font-semibold text-ink-700" htmlFor="login-password">Password</label>
-            <input 
+            <input
               className="min-h-11 w-full rounded-lg border border-slate-300 px-3 outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-100"
               id="login-password"
-              type="password" 
-              value={password} 
+              type="password"
+              value={password}
               autoComplete="current-password"
-              onChange={(e) => setPassword(e.target.value)} 
-              required 
+              onChange={(e) => setPassword(e.target.value)}
+              required
               placeholder="Enter your password"
             />
           </div>
@@ -73,8 +79,8 @@ const Login = () => {
             {loading ? 'Logging in...' : 'Login'}
           </button>
         </form>
-        <p className="mt-6 text-center text-sm text-muted-500">
-          Don't have an account? <Link className="font-semibold text-brand-600 no-underline hover:underline" to="/register">Register here</Link>
+        <p className="mt-6 border-t border-slate-100 pt-5 text-sm text-muted-500">
+          Don&apos;t have an account? <Link className="font-semibold text-brand-600 no-underline hover:underline" to="/register">Register here</Link>
         </p>
       </div>
     </div>

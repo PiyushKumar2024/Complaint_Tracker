@@ -138,7 +138,7 @@ const FileComplaint = () => {
 
   return (
     <div className="mx-auto max-w-3xl p-4 py-8 sm:p-8">
-      <div className="rounded-xl bg-white p-5 shadow-sm sm:p-8">
+      <div className="border-t-2 border-ink-900 bg-white p-5 sm:p-8">
         <h2 className="text-2xl font-bold text-ink-900">File a New Complaint</h2>
         <p className="mt-1 text-muted-500">Please provide detailed information to help us resolve the issue faster.</p>
         
