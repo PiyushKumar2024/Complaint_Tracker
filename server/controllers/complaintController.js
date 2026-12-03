@@ -1,5 +1,6 @@
 const Complaint = require('../models/Complaint');
 const Department = require('../models/Department');
+const { parsePagination } = require('../utils/pagination');
 
 const getDocumentId = (value) => {
   if (!value) return null;
@@ -92,15 +93,36 @@ const getComplaints = async (req, res) => {
     if (req.query.department) filter.department = req.query.department;
     if (req.query.priority) filter.priority = req.query.priority;
 
-    const complaints = await Complaint.find(filter)
+    const pagination = parsePagination(req.query);
+    const query = Complaint.find(filter)
       .populate('department', 'name code')
       .populate('filedBy', 'name email')
       .populate('assignedTo', 'name email')
       .sort({ createdAt: -1 });
 
+    if (pagination) {
+      const [total, complaints] = await Promise.all([
+        Complaint.countDocuments(filter),
+        query.skip(pagination.skip).limit(pagination.limit)
+      ]);
+      return res.status(200).json({
+        success: true,
+        count: complaints.length,
+        total,
+        page: pagination.page,
+        pages: Math.max(1, Math.ceil(total / pagination.limit)),
+        data: complaints
+      });
+    }
+
+    const complaints = await query;
+
     res.status(200).json({
       success: true,
       count: complaints.length,
+      total: complaints.length,
+      page: 1,
+      pages: 1,
       data: complaints
     });
   } catch (error) {

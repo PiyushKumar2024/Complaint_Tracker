@@ -9,6 +9,8 @@ const AllComplaints = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [appliedSearch, setAppliedSearch] = useState('');
+  const [page, setPage] = useState(1);
+  const [pagination, setPagination] = useState({ total: 0, page: 1, pages: 1 });
 
   // Filter state
   const [filters, setFilters] = useState({
@@ -25,7 +27,7 @@ const AllComplaints = () => {
 
   useEffect(() => {
     fetchComplaints();
-  }, [filters.status, filters.department, filters.category, filters.priority, appliedSearch]);
+  }, [filters.status, filters.department, filters.category, filters.priority, appliedSearch, page]);
 
   const fetchDepartments = async () => {
     try {
@@ -40,7 +42,7 @@ const AllComplaints = () => {
     setLoading(true);
     setError(null);
     try {
-      const params = {};
+      const params = { page, limit: 10 };
       if (filters.status) params.status = filters.status;
       if (filters.department) params.department = filters.department;
       if (filters.category) params.category = filters.category;
@@ -49,6 +51,11 @@ const AllComplaints = () => {
 
       const res = await api.get('/admin/complaints', { params });
       setComplaints(res.data.data);
+      setPagination({
+        total: res.data.total ?? res.data.data.length,
+        page: res.data.page ?? 1,
+        pages: res.data.pages ?? 1,
+      });
     } catch (err) {
       setError(err.response?.data?.message || 'Failed to fetch complaints');
     } finally {
@@ -58,16 +65,19 @@ const AllComplaints = () => {
 
   const handleFilterChange = (key, value) => {
     setFilters(prev => ({ ...prev, [key]: value }));
+    if (key !== 'search') setPage(1);
   };
 
   const handleSearchSubmit = (e) => {
     e.preventDefault();
+    setPage(1);
     setAppliedSearch(filters.search.trim());
   };
 
   const clearFilters = () => {
     setFilters({ status: '', department: '', category: '', priority: '', search: '' });
     setAppliedSearch('');
+    setPage(1);
   };
 
   const hasActiveFilters = filters.status || filters.department || filters.category || filters.priority || filters.search;
@@ -104,7 +114,7 @@ const AllComplaints = () => {
           <h2 className="text-2xl font-bold text-ink-900">All Complaints</h2>
           <p className="mt-1 text-muted-500">Manage and review all submitted complaints</p>
         </div>
-        <span className="rounded-full bg-brand-50 px-4 py-2 text-sm font-semibold text-brand-700">{complaints.length} complaints</span>
+        <span className="rounded-full bg-brand-50 px-4 py-2 text-sm font-semibold text-brand-700">{pagination.total} complaints</span>
       </div>
 
       {/* Filters Bar */}
@@ -145,6 +155,7 @@ const AllComplaints = () => {
                 department: e.target.value,
                 category: '',
               }));
+              setPage(1);
             }}
           >
             <option value="">All Departments</option>
@@ -241,6 +252,29 @@ const AllComplaints = () => {
               ))}
             </tbody>
           </table>
+          {pagination.pages > 1 && (
+            <div className="flex items-center justify-between border-t border-slate-100 px-4 py-3 text-sm">
+              <span className="text-muted-500">Page {pagination.page} of {pagination.pages}</span>
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={() => setPage((p) => Math.max(1, p - 1))}
+                  disabled={pagination.page <= 1}
+                  className="rounded-lg border border-slate-300 px-3 py-1.5 font-medium text-ink-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  Previous
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPage((p) => Math.min(pagination.pages, p + 1))}
+                  disabled={pagination.page >= pagination.pages}
+                  className="rounded-lg border border-slate-300 px-3 py-1.5 font-medium text-ink-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  Next
+                </button>
+              </div>
+            </div>
+          )}
         </div>
       )}
     </div>
