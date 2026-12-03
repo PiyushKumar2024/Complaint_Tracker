@@ -64,12 +64,12 @@ const StaffDashboard = () => {
       )}
 
       {/* Quick Stats */}
-      <div className="mb-7 grid grid-cols-2 divide-x divide-y divide-slate-200 border border-slate-200 bg-white sm:grid-cols-4 sm:divide-y-0">
+      <div className="mb-7 grid grid-cols-2 divide-x divide-y divide-slate-200 border border-slate-200 bg-white sm:grid-cols-4 sm:divide-y-0 dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900">
         {[
-          ['Total Assigned', complaints.length, 'text-violet-700'],
-          ['Open', statusCounts.open, 'text-amber-700'],
-          ['In Progress', statusCounts.inProgress, 'text-sky-700'],
-          ['Resolved', statusCounts.resolved, 'text-green-700'],
+          ['Total Assigned', complaints.length, 'text-violet-700 dark:text-violet-400'],
+          ['Open', statusCounts.open, 'text-amber-700 dark:text-amber-400'],
+          ['In Progress', statusCounts.inProgress, 'text-sky-700 dark:text-sky-400'],
+          ['Resolved', statusCounts.resolved, 'text-green-700 dark:text-green-400'],
         ].map(([label, value, color]) => (
           <div key={label} className="px-4 py-4">
             <span className="block text-2xl font-bold text-ink-900">{value}</span>
@@ -79,16 +79,16 @@ const StaffDashboard = () => {
       </div>
 
       {/* Filter Tabs */}
-      <div className="mb-5 flex gap-2 overflow-x-auto border-b border-slate-200 pb-3">
+      <div className="mb-5 flex gap-2 overflow-x-auto border-b border-slate-200 pb-3 dark:border-slate-800">
         {['All', 'Open', 'In Progress', 'Resolved', 'Closed'].map(status => (
           <button
             key={status}
-            className={`shrink-0 rounded-full px-3 py-2 text-sm font-medium transition ${filter === status ? 'bg-ink-700 text-white' : 'text-muted-500 hover:bg-slate-100 hover:text-ink-700'}`}
+            className={`shrink-0 rounded-full px-3 py-2 text-sm font-medium transition ${filter === status ? 'bg-ink-900 text-white dark:bg-brand-500' : 'text-muted-500 hover:bg-slate-100 hover:text-ink-700 dark:hover:bg-slate-800'}`}
             onClick={() => setFilter(status)}
           >
             {status}
             {status !== 'All' && (
-              <span className={`ml-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-[0.68rem] font-bold ${filter === status ? 'bg-white/20' : 'bg-black/10'}`}>
+              <span className={`ml-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-[0.68rem] font-bold ${filter === status ? 'bg-white/20' : 'bg-black/10 dark:bg-white/10'}`}>
                 {complaints.filter(c => c.status === status).length}
               </span>
             )}
@@ -98,7 +98,7 @@ const StaffDashboard = () => {
 
       {/* Complaints List */}
       {error ? null : filteredComplaints.length === 0 ? (
-        <div className="border border-dashed border-slate-300 bg-white px-6 py-14 text-center">
+        <div className="border border-dashed border-slate-300 bg-white px-6 py-14 text-center dark:border-slate-700 dark:bg-slate-900">
           <p className="text-lg text-muted-500">
             {filter === 'All'
               ? 'No complaints assigned to you yet.'
@@ -106,7 +106,7 @@ const StaffDashboard = () => {
           </p>
         </div>
       ) : (
-        <div className="divide-y divide-slate-200 border border-slate-200 bg-white">
+        <div className="divide-y divide-slate-200 border border-slate-200 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900">
           {filteredComplaints.map(complaint => (
             <ComplaintRow key={complaint._id} complaint={complaint} />
           ))}

@@ -55,17 +55,17 @@ const Register = () => {
         <p className="text-muted-500">Create a citizen account to submit reports with attachments and track resolution milestones.</p>
       </div>
 
-      <div className="w-full border-t-2 border-ink-900 bg-white p-6 sm:p-8">
+      <div className="w-full border-t-2 border-ink-900 bg-white p-6 sm:p-8 dark:border-brand-500 dark:bg-slate-900">
         <h2 className="text-2xl font-bold text-ink-900">Create an Account</h2>
         <p className="mt-1 text-muted-500">Join to file and track your complaints</p>
 
-        {error && <div className="mt-5 rounded-lg bg-red-50 p-3 text-sm text-red-700" role="alert">{error}</div>}
+        {error && <div className="mt-5 rounded-lg bg-red-50 p-3 text-sm text-red-700 dark:bg-red-950/50 dark:text-red-300" role="alert">{error}</div>}
 
         <form className="mt-6 space-y-4" onSubmit={handleSubmit}>
           <div className="space-y-1">
             <label className="block text-sm font-semibold text-ink-700" htmlFor="register-name">Full Name</label>
             <input
-              className="min-h-11 w-full rounded-lg border border-slate-300 px-3 outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-100"
+              className="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-ink-900 outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-100 dark:border-slate-700 dark:bg-slate-800"
               id="register-name"
               type="text"
               name="name"
@@ -80,7 +80,7 @@ const Register = () => {
           <div className="space-y-1">
             <label className="block text-sm font-semibold text-ink-700" htmlFor="register-email">Email Address</label>
             <input
-              className="min-h-11 w-full rounded-lg border border-slate-300 px-3 outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-100"
+              className="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-ink-900 outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-100 dark:border-slate-700 dark:bg-slate-800"
               id="register-email"
               type="email"
               name="email"
@@ -94,7 +94,7 @@ const Register = () => {
           <div className="space-y-1">
             <label className="block text-sm font-semibold text-ink-700" htmlFor="register-phone">Phone Number (optional)</label>
             <input
-              className="min-h-11 w-full rounded-lg border border-slate-300 px-3 outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-100"
+              className="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-ink-900 outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-100 dark:border-slate-700 dark:bg-slate-800"
               id="register-phone"
               type="tel"
               name="phone"
@@ -109,7 +109,7 @@ const Register = () => {
             <div className="space-y-1">
               <label className="block text-sm font-semibold text-ink-700" htmlFor="register-password">Password</label>
               <input
-                className="min-h-11 w-full rounded-lg border border-slate-300 px-3 outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-100"
+                className="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-ink-900 outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-100 dark:border-slate-700 dark:bg-slate-800"
                 id="register-password"
                 type="password"
                 name="password"
@@ -124,7 +124,7 @@ const Register = () => {
             <div className="space-y-1">
               <label className="block text-sm font-semibold text-ink-700" htmlFor="register-confirm-password">Confirm Password</label>
               <input
-                className="min-h-11 w-full rounded-lg border border-slate-300 px-3 outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-100"
+                className="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-ink-900 outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-100 dark:border-slate-700 dark:bg-slate-800"
                 id="register-confirm-password"
                 type="password"
                 name="confirmPassword"
@@ -141,8 +141,8 @@ const Register = () => {
             {loading ? 'Registering...' : 'Register'}
           </button>
         </form>
-        <p className="mt-6 border-t border-slate-100 pt-5 text-sm text-muted-500">
-          Already have an account? <Link className="font-semibold text-brand-600 no-underline hover:underline" to="/login">Login here</Link>
+        <p className="mt-6 border-t border-slate-100 pt-5 text-sm text-muted-500 dark:border-slate-800">
+          Already have an account? <Link className="font-semibold text-brand-600 no-underline hover:underline dark:text-sky-400" to="/login">Login here</Link>
         </p>
       </div>
     </div>

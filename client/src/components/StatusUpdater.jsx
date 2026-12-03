@@ -43,7 +43,7 @@ const StatusUpdater = ({ complaintId, currentStatus, onUpdate }) => {
   return (
     <div className="space-y-3">
       <textarea
-        className="w-full resize-y rounded-lg border border-slate-300 p-3 text-sm outline-none transition focus:border-brand-500 focus:ring-4 focus:ring-brand-100"
+        className="w-full resize-y rounded-lg border border-slate-300 bg-white p-3 text-sm text-ink-900 outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-100 dark:border-slate-700 dark:bg-slate-800"
         aria-label="Status update comment"
         placeholder="Add a comment (optional)..."
         value={comment}
@@ -63,8 +63,8 @@ const StatusUpdater = ({ complaintId, currentStatus, onUpdate }) => {
           </button>
         ))}
       </div>
-      {error && <p className="rounded-md bg-red-50 p-3 text-sm text-red-700" role="alert">{error}</p>}
-      {success && <p className="rounded-md bg-green-50 p-3 text-sm text-green-700" role="status">{success}</p>}
+      {error && <p className="rounded-md bg-red-50 p-3 text-sm text-red-700 dark:bg-red-950/50 dark:text-red-300" role="alert">{error}</p>}
+      {success && <p className="rounded-md bg-green-50 p-3 text-sm text-green-700 dark:bg-green-950/50 dark:text-green-300" role="status">{success}</p>}
     </div>
   );
 };

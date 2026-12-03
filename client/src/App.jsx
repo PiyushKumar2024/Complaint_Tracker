@@ -1,5 +1,6 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
+import { ThemeProvider } from './context/ThemeContext';
 import { ToastProvider } from './context/ToastContext';
 import { useContext } from 'react';
 import Navbar from './components/Navbar';
@@ -34,42 +35,44 @@ const DashboardRedirect = () => {
 function App() {
   return (
     <ErrorBoundary>
-      <ToastProvider>
-        <AuthProvider>
-          <div className="app">
-            <Navbar />
-            <main className="main-content">
-              <Routes>
-                <Route path="/" element={<DashboardRedirect />} />
-                <Route path="/login" element={<Login />} />
-                <Route path="/register" element={<Register />} />
-                <Route path="/dashboard" element={<ProtectedRoute><DashboardRedirect /></ProtectedRoute>} />
-                <Route path="/file-complaint" element={<ProtectedRoute><FileComplaint /></ProtectedRoute>} />
-                <Route path="/complaint/:id" element={<ProtectedRoute><ComplaintDetails /></ProtectedRoute>} />
-                <Route path="/settings" element={<ProtectedRoute><AccountSettings /></ProtectedRoute>} />
-                <Route
-                  path="/staff"
-                  element={<ProtectedRoute allowedRoles={['staff', 'admin']}><StaffDashboard /></ProtectedRoute>}
-                />
-                <Route
-                  path="/admin"
-                  element={<ProtectedRoute allowedRoles={['admin']}><AdminDashboard /></ProtectedRoute>}
-                />
-                <Route
-                  path="/admin/complaints"
-                  element={<ProtectedRoute allowedRoles={['admin']}><AllComplaints /></ProtectedRoute>}
-                />
-                <Route
-                  path="/admin/users"
-                  element={<ProtectedRoute allowedRoles={['admin']}><UserManagement /></ProtectedRoute>}
-                />
-                <Route path="*" element={<NotFound />} />
-              </Routes>
-            </main>
-            <Footer />
-          </div>
-        </AuthProvider>
-      </ToastProvider>
+      <ThemeProvider>
+        <ToastProvider>
+          <AuthProvider>
+            <div className="flex min-h-screen flex-col">
+              <Navbar />
+              <main className="flex-1">
+                <Routes>
+                  <Route path="/" element={<DashboardRedirect />} />
+                  <Route path="/login" element={<Login />} />
+                  <Route path="/register" element={<Register />} />
+                  <Route path="/dashboard" element={<ProtectedRoute><DashboardRedirect /></ProtectedRoute>} />
+                  <Route path="/file-complaint" element={<ProtectedRoute><FileComplaint /></ProtectedRoute>} />
+                  <Route path="/complaint/:id" element={<ProtectedRoute><ComplaintDetails /></ProtectedRoute>} />
+                  <Route path="/settings" element={<ProtectedRoute><AccountSettings /></ProtectedRoute>} />
+                  <Route
+                    path="/staff"
+                    element={<ProtectedRoute allowedRoles={['staff', 'admin']}><StaffDashboard /></ProtectedRoute>}
+                  />
+                  <Route
+                    path="/admin"
+                    element={<ProtectedRoute allowedRoles={['admin']}><AdminDashboard /></ProtectedRoute>}
+                  />
+                  <Route
+                    path="/admin/complaints"
+                    element={<ProtectedRoute allowedRoles={['admin']}><AllComplaints /></ProtectedRoute>}
+                  />
+                  <Route
+                    path="/admin/users"
+                    element={<ProtectedRoute allowedRoles={['admin']}><UserManagement /></ProtectedRoute>}
+                  />
+                  <Route path="*" element={<NotFound />} />
+                </Routes>
+              </main>
+              <Footer />
+            </div>
+          </AuthProvider>
+        </ToastProvider>
+      </ThemeProvider>
     </ErrorBoundary>
   );
 }

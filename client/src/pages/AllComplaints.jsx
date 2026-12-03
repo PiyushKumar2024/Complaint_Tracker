@@ -114,14 +114,14 @@ const AllComplaints = () => {
           <h2 className="text-2xl font-bold text-ink-900">All Complaints</h2>
           <p className="mt-1 text-muted-500">Manage and review all submitted complaints</p>
         </div>
-        <span className="rounded-full bg-brand-50 px-4 py-2 text-sm font-semibold text-brand-700">{pagination.total} complaints</span>
+        <span className="rounded-full bg-brand-50 px-4 py-2 text-sm font-semibold text-brand-700 dark:text-sky-300">{pagination.total} complaints</span>
       </div>
 
       {/* Filters Bar */}
-      <div className="mb-6 rounded-xl bg-white p-4 shadow-sm sm:p-5">
+      <div className="mb-6 border border-slate-200 bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-slate-900">
         <form className="mb-4 flex gap-2 max-[520px]:flex-col" onSubmit={handleSearchSubmit}>
           <input
-            className="min-h-11 min-w-0 flex-1 rounded-lg border border-slate-300 px-3 outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-100"
+            className="min-h-11 min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 text-ink-900 outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-100 dark:border-slate-700 dark:bg-slate-800"
             type="text"
             aria-label="Search complaints by title or description"
             placeholder="Search by title or description..."
@@ -133,7 +133,7 @@ const AllComplaints = () => {
 
         <div className="flex flex-wrap gap-3">
           <select
-            className="min-h-10 min-w-40 flex-1 rounded-lg border border-slate-300 bg-white px-3 text-sm outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-100"
+            className="min-h-10 min-w-40 flex-1 rounded-lg border border-slate-300 bg-white px-3 text-sm text-ink-700 outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-100 dark:border-slate-700 dark:bg-slate-800"
             aria-label="Filter by status"
             value={filters.status}
             onChange={(e) => handleFilterChange('status', e.target.value)}
@@ -146,7 +146,7 @@ const AllComplaints = () => {
           </select>
 
           <select
-            className="min-h-10 min-w-40 flex-1 rounded-lg border border-slate-300 bg-white px-3 text-sm outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-100"
+            className="min-h-10 min-w-40 flex-1 rounded-lg border border-slate-300 bg-white px-3 text-sm text-ink-700 outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-100 dark:border-slate-700 dark:bg-slate-800"
             aria-label="Filter by department"
             value={filters.department}
             onChange={(e) => {
@@ -165,7 +165,7 @@ const AllComplaints = () => {
           </select>
 
           <select
-            className="min-h-10 min-w-40 flex-1 rounded-lg border border-slate-300 bg-white px-3 text-sm outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-100"
+            className="min-h-10 min-w-40 flex-1 rounded-lg border border-slate-300 bg-white px-3 text-sm text-ink-700 outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-100 dark:border-slate-700 dark:bg-slate-800"
             aria-label="Filter by priority"
             value={filters.priority}
             onChange={(e) => handleFilterChange('priority', e.target.value)}
@@ -178,7 +178,7 @@ const AllComplaints = () => {
           </select>
 
           <select
-            className="min-h-10 min-w-40 flex-1 rounded-lg border border-slate-300 bg-white px-3 text-sm outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-100"
+            className="min-h-10 min-w-40 flex-1 rounded-lg border border-slate-300 bg-white px-3 text-sm text-ink-700 outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-100 dark:border-slate-700 dark:bg-slate-800"
             aria-label="Filter by category"
             value={filters.category}
             onChange={(e) => handleFilterChange('category', e.target.value)}
@@ -190,61 +190,60 @@ const AllComplaints = () => {
           </select>
 
           {hasActiveFilters && (
-            <button className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-ink-700 hover:bg-slate-50" onClick={clearFilters}>
+            <button className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-ink-700 hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800" onClick={clearFilters}>
               ✕ Clear
             </button>
           )}
         </div>
       </div>
 
-      {error && <div className="mb-5 rounded-lg bg-red-50 p-4 text-red-700" role="alert">{error}</div>}
+      {error && <div className="mb-5 rounded-lg bg-red-50 p-4 text-red-700 dark:bg-red-950/50 dark:text-red-300" role="alert">{error}</div>}
 
       {/* Complaints Table */}
       {loading ? (
         <LoadingState label="Loading complaints..." count={4} />
       ) : complaints.length === 0 ? (
-        <div className="rounded-xl bg-white px-6 py-16 text-center shadow-sm">
-          <div className="mb-4 text-4xl">📭</div>
+        <div className="border border-dashed border-slate-300 bg-white px-6 py-16 text-center dark:border-slate-700 dark:bg-slate-900">
           <p className="text-muted-500">No complaints found matching your filters.</p>
         </div>
       ) : (
-        <div className="overflow-x-auto rounded-xl bg-white shadow-sm">
+        <div className="overflow-x-auto border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
           <table className="w-full min-w-[900px] border-collapse text-sm">
             <thead>
               <tr>
                 {['Title', 'Filed By', 'Department', 'Status', 'Priority', 'Assigned To', 'Date', 'Action'].map((heading) => (
-                  <th key={heading} className="border-b border-slate-200 bg-slate-50 px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-muted-500">{heading}</th>
+                  <th key={heading} className="border-b border-slate-200 bg-slate-50 px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-muted-500 dark:border-slate-800 dark:bg-slate-800/60">{heading}</th>
                 ))}
               </tr>
             </thead>
             <tbody>
               {complaints.map(complaint => (
-                <tr className="hover:bg-slate-50" key={complaint._id}>
-                  <td className="border-b border-slate-100 px-4 py-3" data-label="Title">
+                <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/50" key={complaint._id}>
+                  <td className="border-b border-slate-100 px-4 py-3 dark:border-slate-800" data-label="Title">
                     <span className="block font-semibold text-ink-900">{complaint.title}</span>
                     <span className="text-xs text-muted-500">{complaint.category}</span>
                   </td>
-                  <td className="border-b border-slate-100 px-4 py-3" data-label="Filed by">
+                  <td className="border-b border-slate-100 px-4 py-3 dark:border-slate-800" data-label="Filed by">
                     <span className="block font-medium text-ink-700">{complaint.filedBy?.name || 'Unknown'}</span>
                     <span className="text-xs text-muted-500">{complaint.filedBy?.email || ''}</span>
                   </td>
-                  <td className="border-b border-slate-100 px-4 py-3" data-label="Department">{complaint.department?.name || 'N/A'}</td>
-                  <td className="border-b border-slate-100 px-4 py-3" data-label="Status">
+                  <td className="border-b border-slate-100 px-4 py-3 dark:border-slate-800" data-label="Department">{complaint.department?.name || 'N/A'}</td>
+                  <td className="border-b border-slate-100 px-4 py-3 dark:border-slate-800" data-label="Status">
                     <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${getStatusClass(complaint.status)}`}>
                       {complaint.status}
                     </span>
                   </td>
-                  <td className="border-b border-slate-100 px-4 py-3" data-label="Priority">
+                  <td className="border-b border-slate-100 px-4 py-3 dark:border-slate-800" data-label="Priority">
                     <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${getPriorityClass(complaint.priority)}`}>
                       {complaint.priority}
                     </span>
                   </td>
-                  <td className="border-b border-slate-100 px-4 py-3" data-label="Assigned to">{complaint.assignedTo?.name || '—'}</td>
-                  <td className="border-b border-slate-100 px-4 py-3 whitespace-nowrap" data-label="Date">
+                  <td className="border-b border-slate-100 px-4 py-3 dark:border-slate-800" data-label="Assigned to">{complaint.assignedTo?.name || '—'}</td>
+                  <td className="border-b border-slate-100 px-4 py-3 whitespace-nowrap dark:border-slate-800" data-label="Date">
                     {new Date(complaint.createdAt).toLocaleDateString()}
                   </td>
-                  <td className="border-b border-slate-100 px-4 py-3" data-label="Action">
-                    <Link to={`/complaint/${complaint._id}`} className="rounded-md bg-brand-50 px-3 py-1.5 font-semibold text-brand-700 no-underline hover:bg-brand-100">
+                  <td className="border-b border-slate-100 px-4 py-3 dark:border-slate-800" data-label="Action">
+                    <Link to={`/complaint/${complaint._id}`} className="rounded-md bg-brand-50 px-3 py-1.5 font-semibold text-brand-700 no-underline hover:bg-brand-100 dark:text-sky-300">
                       View
                     </Link>
                   </td>
@@ -253,14 +252,14 @@ const AllComplaints = () => {
             </tbody>
           </table>
           {pagination.pages > 1 && (
-            <div className="flex items-center justify-between border-t border-slate-100 px-4 py-3 text-sm">
+            <div className="flex items-center justify-between border-t border-slate-100 px-4 py-3 text-sm dark:border-slate-800">
               <span className="text-muted-500">Page {pagination.page} of {pagination.pages}</span>
               <div className="flex gap-2">
                 <button
                   type="button"
                   onClick={() => setPage((p) => Math.max(1, p - 1))}
                   disabled={pagination.page <= 1}
-                  className="rounded-lg border border-slate-300 px-3 py-1.5 font-medium text-ink-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="rounded-lg border border-slate-300 px-3 py-1.5 font-medium text-ink-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:hover:bg-slate-800"
                 >
                   Previous
                 </button>
@@ -268,7 +267,7 @@ const AllComplaints = () => {
                   type="button"
                   onClick={() => setPage((p) => Math.min(pagination.pages, p + 1))}
                   disabled={pagination.page >= pagination.pages}
-                  className="rounded-lg border border-slate-300 px-3 py-1.5 font-medium text-ink-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="rounded-lg border border-slate-300 px-3 py-1.5 font-medium text-ink-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:hover:bg-slate-800"
                 >
                   Next
                 </button>

@@ -40,7 +40,7 @@ const LandingPage = () => (
           <Link to="/register" className="rounded-lg bg-brand-500 px-6 py-3 font-semibold text-white no-underline transition hover:bg-brand-600">
             File a complaint
           </Link>
-          <Link to="/login" className="rounded-lg border border-slate-300 bg-white px-6 py-3 font-semibold text-ink-700 no-underline transition hover:border-brand-500 hover:text-brand-700">
+          <Link to="/login" className="rounded-lg border border-slate-300 bg-white px-6 py-3 font-semibold text-ink-700 no-underline transition hover:border-brand-500 hover:text-brand-700 dark:border-slate-700 dark:bg-slate-900 dark:hover:text-sky-400">
             Sign in
           </Link>
         </div>
@@ -50,22 +50,22 @@ const LandingPage = () => (
         </div>
       </div>
 
-      <div className="border-l-2 border-brand-500 bg-white/80 p-6 sm:p-8" aria-label="Complaint progress example">
-        <div className="flex items-center justify-between gap-3 border-b border-slate-200 pb-4">
+      <div className="border-l-2 border-brand-500 bg-white/80 p-6 sm:p-8 dark:bg-slate-900" aria-label="Complaint progress example">
+        <div className="flex items-center justify-between gap-3 border-b border-slate-200 pb-4 dark:border-slate-800">
           <span className="text-xs font-bold tracking-wider text-muted-500">SAMPLE TICKET · #CT-1042</span>
-          <span className="rounded-full bg-sky-100 px-3 py-1 text-xs font-semibold text-sky-800">In Progress</span>
+          <span className="rounded-full bg-sky-100 px-3 py-1 text-xs font-semibold text-sky-800 dark:bg-sky-950/60 dark:text-sky-300">In Progress</span>
         </div>
         <h2 className="mt-5 text-xl font-bold text-ink-900">Streetlight repair request</h2>
         <p className="mt-1 text-sm text-muted-500">Public Works · Street Lights</p>
-        <div className="mt-6 h-1.5 overflow-hidden rounded-full bg-slate-200">
+        <div className="mt-6 h-1.5 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
           <span className="block h-full w-2/3 rounded-full bg-brand-500" />
         </div>
         <div className="mt-3 flex justify-between text-xs font-medium text-muted-500">
-          <span className="text-emerald-700">Submitted</span>
-          <span className="text-brand-700">In Progress</span>
+          <span className="text-emerald-700 dark:text-emerald-400">Submitted</span>
+          <span className="text-brand-700 dark:text-sky-400">In Progress</span>
           <span>Resolved</span>
         </div>
-        <ul className="mt-6 space-y-2 border-t border-slate-200 pt-4 text-sm text-muted-500">
+        <ul className="mt-6 space-y-2 border-t border-slate-200 pt-4 text-sm text-muted-50 dark:border-slate-800">
           <li className="flex justify-between gap-2">
             <span className="text-ink-700">Field team assigned</span>
             <span>Today, 10:42 AM</span>
@@ -78,8 +78,8 @@ const LandingPage = () => (
       </div>
     </section>
 
-    <section className="border-y border-slate-200 bg-white" aria-label="Platform highlights">
-      <div className="mx-auto grid max-w-6xl grid-cols-1 divide-y divide-slate-200 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+    <section className="border-y border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900" aria-label="Platform highlights">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 divide-y divide-slate-200 sm:grid-cols-3 sm:divide-x sm:divide-y-0 dark:divide-slate-800">
         <div className="px-6 py-7 text-center">
           <strong className="block text-2xl font-bold text-ink-900">6</strong>
           <span className="text-sm text-muted-500">Service departments</span>
@@ -101,7 +101,7 @@ const LandingPage = () => (
         <h2 className="mt-3 text-3xl font-bold tracking-tight text-ink-900 sm:text-4xl">A better way to get things moving</h2>
         <p className="mt-3 leading-relaxed text-muted-500">One place to file an issue, understand where it belongs, and see what happens next.</p>
       </div>
-      <div className="grid gap-10 border-t border-slate-200 pt-10 md:grid-cols-3">
+      <div className="grid gap-10 border-t border-slate-200 pt-10 md:grid-cols-3 dark:border-slate-800">
         {FEATURES.map((feature) => (
           <div key={feature.title} className="space-y-2">
             <span className="text-xs font-bold uppercase tracking-widest text-brand-600">{feature.tag}</span>
@@ -112,13 +112,13 @@ const LandingPage = () => (
       </div>
     </section>
 
-    <section className="border-y border-slate-200 bg-white px-5 py-16 sm:px-8 sm:py-20">
+    <section className="border-y border-slate-200 bg-white px-5 py-16 sm:px-8 sm:py-20 dark:border-slate-800 dark:bg-slate-900">
       <div className="mx-auto max-w-6xl">
         <div className="mb-10">
           <span className="text-xs font-bold uppercase tracking-[0.18em] text-brand-600">Simple by design</span>
           <h2 className="mt-3 text-3xl font-bold text-ink-900 sm:text-4xl">From concern to action</h2>
         </div>
-        <ol className="divide-y divide-slate-200 border-y border-slate-200">
+        <ol className="divide-y divide-slate-200 border-y border-slate-200 dark:divide-slate-800 dark:border-slate-800">
           {STEPS.map(([number, title, description]) => (
             <li className="grid gap-3 py-6 md:grid-cols-[100px_240px_1fr] md:items-baseline" key={number}>
               <span className="text-sm font-bold tracking-widest text-brand-600">STEP {number}</span>
@@ -136,7 +136,7 @@ const LandingPage = () => (
         <h2 className="mt-2 text-2xl font-bold text-ink-900 sm:text-3xl">Start tracking what matters to you.</h2>
         <p className="mt-2 text-muted-500">Register to file a complaint and stay informed as it moves forward.</p>
       </div>
-      <Link to="/register" className="shrink-0 rounded-lg bg-ink-900 px-6 py-3 font-semibold text-white no-underline hover:bg-ink-700">
+      <Link to="/register" className="shrink-0 rounded-lg bg-brand-500 px-6 py-3 font-semibold text-white no-underline hover:bg-brand-600">
         Get started <span aria-hidden="true">→</span>
       </Link>
     </section>

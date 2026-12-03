@@ -56,7 +56,7 @@ const AccountSettings = () => {
         <p className="mt-1 text-muted-500">Update your profile information and password.</p>
       </header>
 
-      <section className="grid gap-6 border-t border-slate-200 py-8 md:grid-cols-[240px_1fr]">
+      <section className="grid gap-6 border-t border-slate-200 py-8 md:grid-cols-[240px_1fr] dark:border-slate-800">
         <div>
           <h3 className="text-base font-semibold text-ink-900">Profile information</h3>
           <p className="mt-1 text-sm text-muted-500">
@@ -67,7 +67,7 @@ const AccountSettings = () => {
           <div className="space-y-1">
             <label className="block text-sm font-semibold text-ink-700" htmlFor="profile-name">Full name</label>
             <input
-              className="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-100"
+              className="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-ink-900 outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-100 dark:border-slate-700 dark:bg-slate-900"
               id="profile-name"
               value={profile.name}
               onChange={(event) => setProfile({ ...profile, name: event.target.value })}
@@ -79,7 +79,7 @@ const AccountSettings = () => {
           <div className="space-y-1">
             <label className="block text-sm font-semibold text-ink-700" htmlFor="profile-phone">Phone number</label>
             <input
-              className="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-100"
+              className="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-ink-900 outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-100 dark:border-slate-700 dark:bg-slate-900"
               id="profile-phone"
               type="tel"
               autoComplete="tel"
@@ -91,22 +91,22 @@ const AccountSettings = () => {
           <div className="space-y-1">
             <label className="block text-sm font-semibold text-ink-700" htmlFor="profile-department">Department</label>
             <input
-              className="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-100"
+              className="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-ink-900 outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-100 dark:border-slate-700 dark:bg-slate-900"
               id="profile-department"
               value={profile.department}
               onChange={(event) => setProfile({ ...profile, department: event.target.value })}
               maxLength={100}
             />
           </div>
-          {profileState.error && <div className="rounded-lg bg-red-50 p-3 text-sm text-red-700" role="alert">{profileState.error}</div>}
-          {profileState.success && <div className="rounded-lg bg-green-50 p-3 text-sm text-green-700" role="status">{profileState.success}</div>}
+          {profileState.error && <div className="rounded-lg bg-red-50 p-3 text-sm text-red-700 dark:bg-red-950/50 dark:text-red-300" role="alert">{profileState.error}</div>}
+          {profileState.success && <div className="rounded-lg bg-green-50 p-3 text-sm text-green-700 dark:bg-green-950/50 dark:text-green-300" role="status">{profileState.success}</div>}
           <button className="rounded-lg bg-brand-500 px-5 py-2.5 font-semibold text-white hover:bg-brand-600 disabled:opacity-60" type="submit" disabled={profileState.loading}>
             {profileState.loading ? 'Saving...' : 'Save profile'}
           </button>
         </form>
       </section>
 
-      <section className="grid gap-6 border-t border-slate-200 py-8 md:grid-cols-[240px_1fr]">
+      <section className="grid gap-6 border-t border-slate-200 py-8 md:grid-cols-[240px_1fr] dark:border-slate-800">
         <div>
           <h3 className="text-base font-semibold text-ink-900">Change password</h3>
           <p className="mt-1 text-sm text-muted-500">Use at least 6 characters for your new password.</p>
@@ -115,7 +115,7 @@ const AccountSettings = () => {
           <div className="space-y-1">
             <label className="block text-sm font-semibold text-ink-700" htmlFor="current-password">Current password</label>
             <input
-              className="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-100"
+              className="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-ink-900 outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-100 dark:border-slate-700 dark:bg-slate-900"
               id="current-password"
               type="password"
               autoComplete="current-password"
@@ -127,7 +127,7 @@ const AccountSettings = () => {
           <div className="space-y-1">
             <label className="block text-sm font-semibold text-ink-700" htmlFor="new-password">New password</label>
             <input
-              className="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-100"
+              className="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-ink-900 outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-100 dark:border-slate-700 dark:bg-slate-900"
               id="new-password"
               type="password"
               autoComplete="new-password"
@@ -137,8 +137,8 @@ const AccountSettings = () => {
               required
             />
           </div>
-          {passwordState.error && <div className="rounded-lg bg-red-50 p-3 text-sm text-red-700" role="alert">{passwordState.error}</div>}
-          {passwordState.success && <div className="rounded-lg bg-green-50 p-3 text-sm text-green-700" role="status">{passwordState.success}</div>}
+          {passwordState.error && <div className="rounded-lg bg-red-50 p-3 text-sm text-red-700 dark:bg-red-950/50 dark:text-red-300" role="alert">{passwordState.error}</div>}
+          {passwordState.success && <div className="rounded-lg bg-green-50 p-3 text-sm text-green-700 dark:bg-green-950/50 dark:text-green-300" role="status">{passwordState.success}</div>}
           <button className="rounded-lg bg-brand-500 px-5 py-2.5 font-semibold text-white hover:bg-brand-600 disabled:opacity-60" type="submit" disabled={passwordState.loading}>
             {passwordState.loading ? 'Changing...' : 'Change password'}
           </button>

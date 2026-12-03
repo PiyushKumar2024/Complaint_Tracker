@@ -60,42 +60,42 @@ const UserManagement = () => {
           <h2 className="text-2xl font-bold text-ink-900">User Management</h2>
           <p className="mt-1 text-muted-500">Review registered accounts and manage their access roles.</p>
         </div>
-        {!loading && <span className="rounded-full bg-brand-50 px-4 py-2 text-sm font-semibold text-brand-700">{users.length} users</span>}
+        {!loading && <span className="rounded-full bg-brand-50 px-4 py-2 text-sm font-semibold text-brand-700 dark:text-sky-300">{users.length} users</span>}
       </header>
 
-      {error && <div className="mb-4 rounded-lg bg-red-50 p-4 text-red-700" role="alert">{error}</div>}
-      {message && <div className="mb-4 rounded-lg bg-green-50 p-4 text-green-700" role="status">{message}</div>}
+      {error && <div className="mb-4 rounded-lg bg-red-50 p-4 text-red-700 dark:bg-red-950/50 dark:text-red-300" role="alert">{error}</div>}
+      {message && <div className="mb-4 rounded-lg bg-green-50 p-4 text-green-700 dark:bg-green-950/50 dark:text-green-300" role="status">{message}</div>}
 
       {loading ? (
-        <div className="rounded-xl bg-white p-10 text-center text-muted-500 shadow-sm">Loading users...</div>
+        <div className="border border-slate-200 bg-white p-10 text-center text-muted-500 dark:border-slate-800 dark:bg-slate-900">Loading users...</div>
       ) : users.length === 0 ? (
-        <div className="rounded-xl bg-white p-10 text-center text-muted-500 shadow-sm">No users are registered yet.</div>
+        <div className="border border-dashed border-slate-300 bg-white p-10 text-center text-muted-500 dark:border-slate-700 dark:bg-slate-900">No users are registered yet.</div>
       ) : (
-        <div className="overflow-x-auto rounded-xl bg-white shadow-sm">
+        <div className="overflow-x-auto border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
           <table className="w-full min-w-[700px] border-collapse text-sm">
             <thead>
               <tr>
                 {['User', 'Department', 'Joined', 'Role'].map((heading) => (
-                  <th key={heading} className="border-b border-slate-200 bg-slate-50 px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-muted-500">{heading}</th>
+                  <th key={heading} className="border-b border-slate-200 bg-slate-50 px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-muted-500 dark:border-slate-800 dark:bg-slate-800/60">{heading}</th>
                 ))}
               </tr>
             </thead>
             <tbody>
               {users.map((user) => (
-                <tr className="hover:bg-slate-50" key={user._id}>
-                  <td className="border-b border-slate-100 px-4 py-3" data-label="User">
+                <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/50" key={user._id}>
+                  <td className="border-b border-slate-100 px-4 py-3 dark:border-slate-800" data-label="User">
                     <strong className="block text-ink-900">{user.name}</strong>
                     <span className="text-xs text-muted-500">{user.email}</span>
                   </td>
-                  <td className="border-b border-slate-100 px-4 py-3" data-label="Department">{user.department || 'General'}</td>
-                  <td className="border-b border-slate-100 px-4 py-3" data-label="Joined">
+                  <td className="border-b border-slate-100 px-4 py-3 dark:border-slate-800" data-label="Department">{user.department || 'General'}</td>
+                  <td className="border-b border-slate-100 px-4 py-3 dark:border-slate-800" data-label="Joined">
                     {user.createdAt
                       ? new Date(user.createdAt).toLocaleDateString()
                       : '—'}
                   </td>
-                  <td className="border-b border-slate-100 px-4 py-3" data-label="Role">
+                  <td className="border-b border-slate-100 px-4 py-3 dark:border-slate-800" data-label="Role">
                     <select
-                      className="min-h-9 rounded-lg border border-slate-300 bg-white px-3 text-sm capitalize outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-100 disabled:opacity-60"
+                      className="min-h-9 rounded-lg border border-slate-300 bg-white px-3 text-sm capitalize text-ink-900 outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-100 disabled:opacity-60 dark:border-slate-700 dark:bg-slate-800"
                       aria-label={`Role for ${user.name}`}
                       value={user.role}
                       disabled={savingUserId === user._id || currentUserId === user._id}

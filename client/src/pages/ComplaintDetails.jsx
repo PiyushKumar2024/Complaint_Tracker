@@ -106,7 +106,7 @@ const ComplaintDetails = () => {
       <button onClick={() => navigate(-1)} className="mb-4 text-sm font-semibold text-muted-500 hover:text-ink-900">← Back</button>
 
       {/* Open Header */}
-      <header className="mb-6 border-b border-slate-200 pb-5">
+      <header className="mb-6 border-b border-slate-200 pb-5 dark:border-slate-800">
         <h2 className="text-2xl font-bold text-ink-900 sm:text-3xl">{complaint.title}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
           <span className={`rounded-full px-3 py-1 text-xs font-semibold ${getStatusClass(complaint.status)}`}>
@@ -115,13 +115,13 @@ const ComplaintDetails = () => {
           <span className={`rounded-full px-3 py-1 text-xs font-semibold ${getPriorityClass(complaint.priority)}`}>
             {complaint.priority} Priority
           </span>
-          <span className="rounded-full bg-violet-100 px-3 py-1 text-xs font-semibold text-violet-800">{complaint.category}</span>
+          <span className="rounded-full bg-violet-100 px-3 py-1 text-xs font-semibold text-violet-800 dark:bg-violet-950/60 dark:text-violet-300">{complaint.category}</span>
         </div>
       </header>
 
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_280px] lg:items-start">
         {/* Main Thread */}
-        <div className="min-w-0 divide-y divide-slate-200 border border-slate-200 bg-white">
+        <div className="min-w-0 divide-y divide-slate-200 border border-slate-200 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900">
           {/* Description */}
           <section className="p-5 sm:p-6">
             <h3 className="mb-2 text-sm font-semibold uppercase tracking-wide text-muted-500">Description</h3>
@@ -174,13 +174,13 @@ const ComplaintDetails = () => {
                 currentStatus={complaint.status}
                 onUpdate={setComplaint}
               />
-              <form onSubmit={handleAddResponse} className="mt-6 space-y-3 border-t border-slate-100 pt-5">
+              <form onSubmit={handleAddResponse} className="mt-6 space-y-3 border-t border-slate-100 pt-5 dark:border-slate-800">
                 <label className="block text-sm font-semibold text-ink-900" htmlFor="official-response">
                   Post official response (without changing status)
                 </label>
                 <textarea
                   id="official-response"
-                  className="w-full resize-y rounded-lg border border-slate-300 p-3 text-sm outline-none transition focus:border-brand-500 focus:ring-4 focus:ring-brand-100"
+                  className="w-full resize-y rounded-lg border border-slate-300 bg-white p-3 text-sm text-ink-900 outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-100 dark:border-slate-700 dark:bg-slate-800"
                   placeholder="Write an update or remark for the complainant..."
                   value={responseText}
                   onChange={(e) => setResponseText(e.target.value)}
@@ -189,11 +189,11 @@ const ComplaintDetails = () => {
                   rows={2}
                   required
                 />
-                {responseError && <p className="rounded-md bg-red-50 p-3 text-sm text-red-700" role="alert">{responseError}</p>}
+                {responseError && <p className="rounded-md bg-red-50 p-3 text-sm text-red-700 dark:bg-red-950/50 dark:text-red-300" role="alert">{responseError}</p>}
                 <button
                   type="submit"
                   disabled={responding || responseText.trim().length < 2}
-                  className="rounded-lg border border-brand-500 px-4 py-2 text-sm font-semibold text-brand-700 hover:bg-brand-50 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="rounded-lg border border-brand-500 px-4 py-2 text-sm font-semibold text-brand-700 hover:bg-brand-50 disabled:cursor-not-allowed disabled:opacity-60 dark:text-sky-400"
                 >
                   {responding ? 'Posting...' : 'Post Response'}
                 </button>
@@ -211,7 +211,7 @@ const ComplaintDetails = () => {
               />
               <button
                 type="button"
-                className="mt-5 rounded-lg border border-red-300 px-4 py-2 font-semibold text-red-700 hover:bg-red-50 disabled:opacity-60"
+                className="mt-5 rounded-lg border border-red-300 px-4 py-2 font-semibold text-red-700 hover:bg-red-50 disabled:opacity-60 dark:border-red-900 dark:text-red-400 dark:hover:bg-red-950/40"
                 onClick={handleDelete}
                 disabled={deleting}
               >
@@ -222,9 +222,9 @@ const ComplaintDetails = () => {
         </div>
 
         {/* Metadata Sidebar */}
-        <aside className="min-w-0 border border-slate-200 bg-slate-50/80 p-5">
+        <aside className="min-w-0 border border-slate-200 bg-slate-50/80 p-5 dark:border-slate-800 dark:bg-slate-900">
           <h4 className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-500">Details</h4>
-          <dl className="divide-y divide-slate-200 text-sm">
+          <dl className="divide-y divide-slate-200 text-sm dark:divide-slate-800">
             <div className="py-2.5">
               <dt className="text-xs font-medium text-muted-500">Filed By</dt>
               <dd className="mt-0.5 break-words font-medium text-ink-900">{complaint.filedBy?.name || 'Unknown'}</dd>
