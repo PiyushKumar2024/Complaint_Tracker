@@ -144,6 +144,17 @@ const validateStatusUpdate = [
   validate
 ];
 
+const validateResponse = [
+  body('comment')
+    .exists().withMessage('Response comment is required')
+    .bail()
+    .isString().withMessage('Comment must be a string')
+    .bail()
+    .trim()
+    .isLength({ min: 2, max: 500 }).withMessage('Comment must be between 2 and 500 characters'),
+  validate
+];
+
 const validateAssign = [
   body('assignedTo')
     .exists().withMessage('Assigned staff ID is required')
@@ -183,6 +194,7 @@ module.exports = {
   validateLogin,
   validateComplaint,
   validateStatusUpdate,
+  validateResponse,
   validateAssign,
   validateObjectIdParam,
   validateChangePassword

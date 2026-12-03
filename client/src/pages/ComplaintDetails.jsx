@@ -1,6 +1,7 @@
 import { useState, useEffect, useContext } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
+import { useToast } from '../context/ToastContext';
 import api from '../services/api';
 import AssignStaff from '../components/AssignStaff';
 import LoadingState from '../components/LoadingState';
@@ -11,10 +12,14 @@ const ComplaintDetails = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const { user } = useContext(AuthContext);
+  const { showToast } = useToast();
   const [complaint, setComplaint] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [deleting, setDeleting] = useState(false);
+  const [responseText, setResponseText] = useState('');
+  const [responding, setResponding] = useState(false);
+  const [responseError, setResponseError] = useState(null);
   const serverOrigin = new URL(api.defaults.baseURL).origin;
 
   useEffect(() => {
@@ -65,6 +70,24 @@ const ComplaintDetails = () => {
     } catch (deleteError) {
       setError(deleteError.response?.data?.message || 'Failed to delete complaint');
       setDeleting(false);
+    }
+  };
+
+  const handleAddResponse = async (e) => {
+    e.preventDefault();
+    if (responseText.trim().length < 2) return;
+
+    setResponding(true);
+    setResponseError(null);
+    try {
+      const res = await api.post(`/complaints/${id}/response`, { comment: responseText.trim() });
+      setComplaint(res.data.data);
+      setResponseText('');
+      showToast('Response posted.');
+    } catch (err) {
+      setResponseError(err.response?.data?.message || 'Failed to post response');
+    } finally {
+      setResponding(false);
     }
   };
 
@@ -153,6 +176,30 @@ const ComplaintDetails = () => {
                 currentStatus={complaint.status}
                 onUpdate={setComplaint}
               />
+              <form onSubmit={handleAddResponse} className="mt-6 border-t border-slate-100 pt-5 space-y-3">
+                <label className="block text-sm font-semibold text-ink-900" htmlFor="official-response">
+                  Post official response (without changing status)
+                </label>
+                <textarea
+                  id="official-response"
+                  className="w-full resize-y rounded-lg border border-slate-300 p-3 text-sm outline-none transition focus:border-brand-500 focus:ring-4 focus:ring-brand-100"
+                  placeholder="Write an update or remark for the complainant..."
+                  value={responseText}
+                  onChange={(e) => setResponseText(e.target.value)}
+                  minLength={2}
+                  maxLength={500}
+                  rows={2}
+                  required
+                />
+                {responseError && <p className="rounded-md bg-red-50 p-3 text-sm text-red-700" role="alert">{responseError}</p>}
+                <button
+                  type="submit"
+                  disabled={responding || responseText.trim().length < 2}
+                  className="rounded-lg border border-brand-500 px-4 py-2 text-sm font-semibold text-brand-700 hover:bg-brand-50 disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  {responding ? 'Posting...' : 'Post Response'}
+                </button>
+              </form>
             </div>
           )}
 

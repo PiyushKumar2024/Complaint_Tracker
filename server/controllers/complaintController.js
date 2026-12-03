@@ -6,6 +6,14 @@ const getDocumentId = (value) => {
   return (value._id || value).toString();
 };
 
+const populateComplaint = (id) => (
+  Complaint.findById(id)
+    .populate('department', 'name code')
+    .populate('filedBy', 'name email')
+    .populate('assignedTo', 'name email')
+    .populate('timeline.updatedBy', 'name role')
+);
+
 const isComplaintAccessibleByUser = (user, complaint) => {
   if (!user || !complaint) return false;
 
@@ -170,11 +178,7 @@ const updateComplaintStatus = async (req, res) => {
 
     await complaint.save();
 
-    const updated = await Complaint.findById(complaint._id)
-      .populate('department', 'name code')
-      .populate('filedBy', 'name email')
-      .populate('assignedTo', 'name email')
-      .populate('timeline.updatedBy', 'name role');
+    const updated = await populateComplaint(complaint._id);
 
     res.status(200).json({
       success: true,
@@ -219,15 +223,42 @@ const assignComplaint = async (req, res) => {
 
     await complaint.save();
 
-    const updated = await Complaint.findById(complaint._id)
-      .populate('department', 'name code')
-      .populate('filedBy', 'name email')
-      .populate('assignedTo', 'name email')
-      .populate('timeline.updatedBy', 'name role');
+    const updated = await populateComplaint(complaint._id);
 
     res.status(200).json({
       success: true,
       message: `Complaint assigned to ${staffUser.name}`,
+      data: updated
+    });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+const addResponse = async (req, res) => {
+  try {
+    const complaint = await Complaint.findById(req.params.id);
+    if (!complaint) {
+      return res.status(404).json({ message: 'Complaint not found' });
+    }
+
+    if (req.user.role === 'staff' && getDocumentId(complaint.assignedTo) !== req.user._id.toString()) {
+      return res.status(403).json({ message: 'Access denied: You can only respond to complaints assigned to you' });
+    }
+
+    complaint.timeline.push({
+      status: complaint.status,
+      comment: req.body.comment,
+      updatedBy: req.user._id,
+      timestamp: new Date()
+    });
+
+    await complaint.save();
+    const updated = await populateComplaint(complaint._id);
+
+    res.status(201).json({
+      success: true,
+      message: 'Response added',
       data: updated
     });
   } catch (error) {
@@ -259,5 +290,6 @@ module.exports = {
   getComplaintById,
   updateComplaintStatus,
   assignComplaint,
+  addResponse,
   deleteComplaint
 };
