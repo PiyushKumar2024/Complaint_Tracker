@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../services/api';
 import LoadingState from '../components/LoadingState';
+import StatusBadge from '../components/StatusBadge';
+import { getPriorityClass } from '../utils/badges';
 
 const AllComplaints = () => {
   const [complaints, setComplaints] = useState([]);
@@ -86,26 +88,6 @@ const AllComplaints = () => {
       .filter((department) => !filters.department || department._id === filters.department)
       .flatMap((department) => department.categories || [])
   )].sort();
-
-  const getStatusClass = (status) => {
-    switch (status) {
-      case 'Open': return 'bg-amber-100 text-amber-800';
-      case 'In Progress': return 'bg-sky-100 text-sky-800';
-      case 'Resolved': return 'bg-green-100 text-green-800';
-      case 'Closed': return 'bg-slate-100 text-slate-700';
-      default: return '';
-    }
-  };
-
-  const getPriorityClass = (priority) => {
-    switch (priority) {
-      case 'Urgent': return 'bg-red-100 text-red-800';
-      case 'High': return 'bg-orange-100 text-orange-800';
-      case 'Medium': return 'bg-yellow-100 text-yellow-800';
-      case 'Low': return 'bg-slate-100 text-slate-700';
-      default: return '';
-    }
-  };
 
   return (
     <div className="mx-auto max-w-7xl p-4 sm:p-8">
@@ -229,9 +211,7 @@ const AllComplaints = () => {
                   </td>
                   <td className="border-b border-slate-100 px-4 py-3 dark:border-slate-800" data-label="Department">{complaint.department?.name || 'N/A'}</td>
                   <td className="border-b border-slate-100 px-4 py-3 dark:border-slate-800" data-label="Status">
-                    <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${getStatusClass(complaint.status)}`}>
-                      {complaint.status}
-                    </span>
+                    <StatusBadge status={complaint.status} />
                   </td>
                   <td className="border-b border-slate-100 px-4 py-3 dark:border-slate-800" data-label="Priority">
                     <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${getPriorityClass(complaint.priority)}`}>

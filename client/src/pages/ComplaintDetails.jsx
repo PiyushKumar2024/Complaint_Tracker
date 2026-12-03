@@ -5,8 +5,10 @@ import { useToast } from '../context/ToastContext';
 import api from '../services/api';
 import AssignStaff from '../components/AssignStaff';
 import LoadingState from '../components/LoadingState';
+import StatusBadge from '../components/StatusBadge';
 import StatusUpdater from '../components/StatusUpdater';
 import TimelineView from '../components/TimelineView';
+import { getPriorityClass } from '../utils/badges';
 
 const ComplaintDetails = () => {
   const { id } = useParams();
@@ -36,26 +38,6 @@ const ComplaintDetails = () => {
       setError(err.response?.data?.message || 'Failed to load complaint');
     } finally {
       setLoading(false);
-    }
-  };
-
-  const getStatusClass = (status) => {
-    switch (status) {
-      case 'Open': return 'bg-amber-100 text-amber-800';
-      case 'In Progress': return 'bg-sky-100 text-sky-800';
-      case 'Resolved': return 'bg-green-100 text-green-800';
-      case 'Closed': return 'bg-slate-100 text-slate-700';
-      default: return '';
-    }
-  };
-
-  const getPriorityClass = (priority) => {
-    switch (priority) {
-      case 'Urgent': return 'bg-red-100 text-red-800';
-      case 'High': return 'bg-orange-100 text-orange-800';
-      case 'Medium': return 'bg-yellow-100 text-yellow-800';
-      case 'Low': return 'bg-slate-100 text-slate-700';
-      default: return '';
     }
   };
 
@@ -109,9 +91,7 @@ const ComplaintDetails = () => {
       <header className="mb-6 border-b border-slate-200 pb-5 dark:border-slate-800">
         <h2 className="text-2xl font-bold text-ink-900 sm:text-3xl">{complaint.title}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
-          <span className={`rounded-full px-3 py-1 text-xs font-semibold ${getStatusClass(complaint.status)}`}>
-            {complaint.status}
-          </span>
+          <StatusBadge status={complaint.status} />
           <span className={`rounded-full px-3 py-1 text-xs font-semibold ${getPriorityClass(complaint.priority)}`}>
             {complaint.priority} Priority
           </span>
