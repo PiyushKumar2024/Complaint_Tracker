@@ -150,7 +150,8 @@ Complaint_Tracker/
 │       └── utils/                   # Client-side utilities (reserved)
 │
 ├── server/                          # Express Backend
-│   ├── server.js                    # App entry point & middleware setup
+│   ├── app.js                       # Express app & middleware configuration
+│   ├── server.js                    # Entry point & server listener
 │   ├── package.json                 # Backend dependencies
 │   ├── .env.example                 # Environment variable template
 │   ├── config/
@@ -161,21 +162,26 @@ Complaint_Tracker/
 │   │   └── Department.js            # Department schema (with categories)
 │   ├── controllers/
 │   │   ├── authController.js        # Auth logic (register, login, profile)
-│   │   ├── complaintController.js   # CRUD + status + assignment logic
+│   │   ├── complaintController.js   # CRUD + status + response + assign logic
 │   │   ├── adminController.js       # Stats, all complaints, user mgmt
 │   │   └── departmentController.js  # Department listing
 │   ├── routes/
-│   │   ├── authRoutes.js            # /api/auth/*
+│   │   ├── authRoutes.js            # /api/auth/* (rate-limited auth)
 │   │   ├── complaintRoutes.js       # /api/complaints/*
 │   │   ├── adminRoutes.js           # /api/admin/*
 │   │   └── departmentRoutes.js      # /api/departments/*
 │   ├── middleware/
 │   │   ├── authMiddleware.js        # JWT verification & role authorization
-│   │   └── upload.js                # Multer file upload config
+│   │   ├── sanitize.js              # NoSQL operator key sanitization
+│   │   ├── upload.js                # Multer file upload config
+│   │   └── validators.js            # express-validator request rules
 │   ├── utils/
+│   │   ├── jwt.js                   # JWT secret helper
+│   │   ├── pagination.js            # Query pagination helper
 │   │   └── seedData.js              # Database seed script
 │   ├── uploads/                     # Uploaded files directory
 │   └── tests/
+│       ├── api.test.js              # Automated API test suite (node:test)
 │       └── verify.js                # End-to-end API verification script
 │
 ├── .gitignore
@@ -273,7 +279,7 @@ This creates:
 | Transport & Traffic     | TR   | Broken Traffic Signal, Public Bus Delay, Illegal Parking, Auto/Taxi Overcharging |
 | Municipal Corporation   | MC   | Encroachment, Illegal Construction, Park Maintenance, Stray Cattle/Dogs       |
 
-**3 Default Users** (see [Sample Login Credentials](#-sample-login-credentials)).
+**5 Default Users** and **8 Sample Complaints** across all statuses (see [Sample Login Credentials](#-sample-login-credentials)).
 
 ---
 
@@ -307,7 +313,9 @@ After running the seed script, these accounts are available:
 |---------|----------------------|-------------------------|------------|
 | Admin   | System Administrator | `admin@tracker.com`     | `admin123` |
 | Staff   | PWD Field Officer    | `pwd.staff@tracker.com` | `staff123` |
+| Staff   | EB Field Officer     | `eb.staff@tracker.com`  | `staff123` |
 | Student | Rahul Sharma         | `citizen@tracker.com`   | `user123`  |
+| Faculty | Dr. Anita Verma      | `faculty@tracker.com`   | `user123`  |
 
 ---
 
@@ -343,9 +351,10 @@ Base URL: `http://localhost:5000/api`
 | Method | Endpoint                      | Auth          | Description                              |
 |--------|-------------------------------|---------------|------------------------------------------|
 | POST   | `/complaints`                 | Required      | File a new complaint (multipart/form-data) |
-| GET    | `/complaints`                 | Required      | Get user's complaints (filtered by role) |
+| GET    | `/complaints`                 | Required      | Get user's complaints (supports `?page`, `?limit`, filters) |
 | GET    | `/complaints/:id`             | Required      | Get complaint details by ID              |
 | PATCH  | `/complaints/:id/status`      | Staff/Admin   | Update complaint status                  |
+| POST   | `/complaints/:id/response`    | Staff/Admin   | Add official timeline comment without changing status |
 | PATCH  | `/complaints/:id/assign`      | Admin only    | Assign complaint to a staff member       |
 | DELETE | `/complaints/:id`             | Admin only    | Delete a complaint                       |
 
@@ -354,7 +363,7 @@ Base URL: `http://localhost:5000/api`
 | Method | Endpoint                  | Auth        | Description                              |
 |--------|---------------------------|-------------|------------------------------------------|
 | GET    | `/admin/stats`            | Admin only  | Dashboard stats (overview, dept breakdown, recent) |
-| GET    | `/admin/complaints`       | Staff/Admin | All complaints with search & filters     |
+| GET    | `/admin/complaints`       | Staff/Admin | All complaints with search, filters, and `?page`/`?limit` |
 | GET    | `/admin/users`            | Admin only  | List all users (filter by role)          |
 | PATCH  | `/admin/users/:id/role`   | Admin only  | Update a user's role                     |
 
@@ -495,24 +504,25 @@ Each transition:
 
 ## 🧪 Testing
 
+### Automated API Test Suite
+
+Run the 15-case automated backend suite (covers health, auth validation, NoSQL guard, RBAC, complaint workflow, official responses, pagination, and deletion):
+
+```bash
+cd server
+npm test
+```
+
 ### End-to-End API Verification
 
-An automated test script covers the critical end-to-end flow:
+A standalone script also checks the live server end-to-end:
 
 ```bash
 cd server
 node tests/verify.js
 ```
 
-**Test Flow:**
-1. **Login as Citizen** — Verifies student/citizen login
-2. **Create Complaint** — Fetches departments, creates a new complaint under PWD
-3. **Login as Admin** — Verifies admin login
-4. **Update Status** — Transitions complaint from `Open` → `In Progress`
-5. **Verify Timeline** — Confirms timeline entries and latest comment
-6. **Admin Stats** — Retrieves and validates dashboard statistics
-
-> **Prerequisite:** The server must be running and the database must be seeded before running tests.
+> **Prerequisite:** MongoDB must be running and seeded (`npm run seed`). `verify.js` additionally requires `npm run dev` running on port 5000.
 
 ---
 
