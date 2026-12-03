@@ -1,5 +1,6 @@
 const Complaint = require('../models/Complaint');
 const Department = require('../models/Department');
+const User = require('../models/User');
 const { parsePagination } = require('../utils/pagination');
 
 const getDocumentId = (value) => {
@@ -64,9 +65,7 @@ const createComplaint = async (req, res) => {
       attachments
     });
 
-    const populatedComplaint = await Complaint.findById(complaint._id)
-      .populate('department', 'name code')
-      .populate('filedBy', 'name email');
+    const populatedComplaint = await populateComplaint(complaint._id);
 
     res.status(201).json({
       success: true,
@@ -225,7 +224,6 @@ const assignComplaint = async (req, res) => {
       return res.status(404).json({ message: 'Complaint not found' });
     }
 
-    const User = require('../models/User');
     const staffUser = await User.findById(assignedTo);
     if (!staffUser) {
       return res.status(404).json({ message: 'Staff user not found' });

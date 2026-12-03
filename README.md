@@ -120,17 +120,18 @@ Complaint_Tracker/
 │       ├── index.css                # Tailwind CSS entry point and global base styles
 │       ├── context/
 │       │   ├── AuthContext.jsx      # Auth state management (React Context)
+│       │   ├── ThemeContext.jsx     # Light/dark theme toggle and persistence
 │       │   └── ToastContext.jsx     # Global success/error notifications
 │       ├── services/
 │       │   └── api.js               # Axios instance with JWT interceptor
 │       ├── components/
-│       │   ├── Navbar.jsx           # Navigation bar (role-aware)
+│       │   ├── Navbar.jsx           # Navigation bar (role-aware + theme toggle)
 │       │   ├── ProtectedRoute.jsx   # Route guard (auth + RBAC)
 │       │   ├── Footer.jsx           # Site footer
-│       │   ├── ErrorBoundary.jsx   # React render-error fallback
+│       │   ├── ErrorBoundary.jsx    # React render-error fallback
 │       │   ├── LoadingState.jsx     # Shared skeleton loading UI
 │       │   ├── StatusBadge.jsx      # Shared status badge
-│       │   ├── ComplaintCard.jsx     # Reusable complaint card
+│       │   ├── ComplaintRow.jsx     # Reusable complaint list row
 │       │   ├── TimelineView.jsx     # Complaint timeline renderer
 │       │   ├── StatusUpdater.jsx    # Status transition UI (staff/admin)
 │       │   └── AssignStaff.jsx      # Staff assignment dropdown (admin)
@@ -147,7 +148,8 @@ Complaint_Tracker/
 │       │   ├── StaffDashboard.jsx   # Staff assigned complaints
 │       │   ├── AdminDashboard.jsx   # Admin overview panel
 │       │   └── AllComplaints.jsx    # Admin: all complaints table
-│       └── utils/                   # Client-side utilities (reserved)
+│       └── utils/
+│           └── badges.js            # Shared priority badge styling
 │
 ├── server/                          # Express Backend
 │   ├── app.js                       # Express app & middleware configuration
@@ -450,10 +452,10 @@ Base URL: `http://localhost:5000/api`
 
 | Component       | Purpose                                                    |
 |-----------------|------------------------------------------------------------|
-| `Navbar`        | Role-aware navigation with conditional links and logout    |
+| `Navbar`        | Role-aware navigation, theme toggle, and logout           |
 | `Footer`        | Shared site footer                                         |
 | `ProtectedRoute`| Auth guard with optional role-based access restriction     |
-| `ComplaintCard`  | Card UI for complaint summary (used in dashboards)        |
+| `ComplaintRow`  | Compact list row for complaint summary (used in dashboards)|
 | `StatusBadge`   | Consistent status label and color                         |
 | `TimelineView`   | Vertical timeline renderer with status icons & connectors |
 | `StatusUpdater`  | Status transition buttons with comment field              |

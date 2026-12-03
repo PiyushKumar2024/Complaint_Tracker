@@ -1,8 +1,5 @@
 const Department = require('../models/Department');
 
-// @desc    Get all departments with their categories
-// @route   GET /api/departments
-// @access  Public
 const getAllDepartments = async (req, res) => {
   try {
     const departments = await Department.find().sort({ name: 1 });
@@ -19,9 +16,6 @@ const getAllDepartments = async (req, res) => {
   }
 };
 
-// @desc    Get single department by ID
-// @route   GET /api/departments/:id
-// @access  Public
 const getDepartmentById = async (req, res) => {
   try {
     const department = await Department.findById(req.params.id);
