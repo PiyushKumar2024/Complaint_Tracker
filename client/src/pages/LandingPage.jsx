@@ -65,7 +65,7 @@ const LandingPage = () => (
           <span className="text-brand-700 dark:text-sky-400">In Progress</span>
           <span>Resolved</span>
         </div>
-        <ul className="mt-6 space-y-2 border-t border-slate-200 pt-4 text-sm text-muted-50 dark:border-slate-800">
+        <ul className="mt-6 space-y-2 border-t border-slate-200 pt-4 text-sm text-muted-500 dark:border-slate-800">
           <li className="flex justify-between gap-2">
             <span className="text-ink-700">Field team assigned</span>
             <span>Today, 10:42 AM</span>
