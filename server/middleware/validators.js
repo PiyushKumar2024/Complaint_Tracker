@@ -101,14 +101,30 @@ const validateComplaint = [
   body('priority')
     .optional()
     .isIn(['Low', 'Medium', 'High', 'Urgent']).withMessage('Priority must be Low, Medium, High, or Urgent'),
+  body('location')
+    .optional({ values: 'falsy' })
+    .customSanitizer((value) => {
+      if (typeof value !== 'string') return value;
+      try {
+        return JSON.parse(value);
+      } catch {
+        return '__INVALID_JSON__';
+      }
+    })
+    .custom((value) => {
+      if (value === '__INVALID_JSON__' || typeof value !== 'object' || Array.isArray(value)) {
+        throw new Error('Location must be a valid JSON object');
+      }
+      return true;
+    }),
   body('location.address')
-    .optional()
+    .optional({ values: 'falsy' })
     .isString().withMessage('Address must be a string'),
   body('location.city')
-    .optional()
+    .optional({ values: 'falsy' })
     .isString().withMessage('City must be a string'),
   body('location.pincode')
-    .optional()
+    .optional({ values: 'falsy' })
     .isString().withMessage('Pincode must be a string')
     .bail()
     .matches(/^\d{6}$/).withMessage('Pincode must be exactly 6 digits'),
